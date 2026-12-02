@@ -22,62 +22,78 @@ It has no dependencies, so that's the whole shopping list.
 
 ## Use it
 
-Register the real clock against the interface:
+Ask for `IDateTimeProvider` wherever you'd have reached for `DateTime`. Here's a free trial that needs to know when it's over:
 
 ```csharp
-_ = services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
-```
+using System;
+using SimpleDateTimeProvider;
 
-Then ask for `IDateTimeProvider` wherever you'd have reached for `DateTime`:
-
-```csharp
-public class Service
+public class TrialChecker
 {
     private readonly IDateTimeProvider dateTimeProvider;
 
-    public Service(IDateTimeProvider dateTimeProvider)
+    public TrialChecker(IDateTimeProvider dateTimeProvider)
     {
         this.dateTimeProvider = dateTimeProvider;
     }
 
-    public string DateTimeNow()
+    public bool HasEnded(DateTime endsUtc)
     {
-        return $"DateTime.Now is {this.dateTimeProvider.Now}";
-    }
-
-    public string DateTimeToday()
-    {
-        return $"DateTime.Today is {this.dateTimeProvider.Today}";
+        return this.dateTimeProvider.UtcNow >= endsUtc;
     }
 }
 ```
 
-`SystemDateTimeProvider` hands straight through to `DateTime`, so in production nothing changes.
+With dependency injection, register the real clock against the interface:
+
+```csharp
+_ = services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
+_ = services.AddSingleton<TrialChecker>();
+```
+
+No container? A console app or an older .NET Framework project can just new one up:
+
+```csharp
+var checker = new TrialChecker(new SystemDateTimeProvider());
+```
+
+`SystemDateTimeProvider` hands straight through to `DateTime` and keeps no state, so one for the whole app is plenty. In production nothing changes.
 
 ## Test it
 
-In your tests, swap in `MockDateTimeProvider` and set whichever values the test needs:
+In your tests, swap in `MockDateTimeProvider` and set whichever values the test needs. They're settable at any point, so one test can stand just before the trial ends, then move the clock on and check again:
 
 ```csharp
-[Fact]
-public void Today_ShouldReturn_MockedToday()
+using System;
+using Shouldly;
+using SimpleDateTimeProvider;
+using Xunit;
+
+public class TrialCheckerTests
 {
-    // Arrange
-    var provider = new MockDateTimeProvider();
-    var service = new Service(provider);
-    var today = new DateTime(2024, 2, 29);
+    [Fact]
+    public void HasEnded_ShouldFlip_WhenTheTrialEnds()
+    {
+        // Arrange
+        var endsUtc = new DateTime(2024, 2, 29, 0, 0, 0, DateTimeKind.Utc);
+        var dateTimeProvider = new MockDateTimeProvider { UtcNow = endsUtc.AddSeconds(-1) };
+        var checker = new TrialChecker(dateTimeProvider);
 
-    provider.Today = today;
+        // Act and assert: one second to go
+        checker.HasEnded(endsUtc).ShouldBeFalse();
 
-    // Act
-    var result = service.DateTimeToday();
+        // Move the clock on
+        dateTimeProvider.UtcNow = endsUtc;
 
-    // Assert
-    result.ShouldBe($"DateTime.Today is {today}");
+        // Act and assert: time's up
+        checker.HasEnded(endsUtc).ShouldBeTrue();
+    }
 }
 ```
 
-Forget to set one and you get a `MockDateTimeNotSetException` telling you which, rather than a quiet `01/01/0001` that sends you on a long walk through the debugger.
+No waiting, no `Thread.Sleep`, and it passes on the 29th of February like any other day. Give each test its own `MockDateTimeProvider`, so tests running in parallel can't move each other's clocks. The example uses xUnit and Shouldly, but any test framework will do.
+
+Forget to set a value and you get a `MockDateTimeNotSetException` telling you which one, rather than a quiet `01/01/0001` that sends you on a long walk through the debugger.
 
 The [sample](sample) folder has a console app and its tests with all three values.
 
