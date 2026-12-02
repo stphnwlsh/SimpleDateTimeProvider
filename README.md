@@ -1,3 +1,5 @@
+<img src="src/SimpleDateTimeProvider/icon.svg" alt="" width="96" align="right">
+
 # SimpleDateTimeProvider
 
 [![Build Pipeline](https://github.com/stphnwlsh/SimpleDateTimeProvider/actions/workflows/build-pipeline.yml/badge.svg)](https://github.com/stphnwlsh/SimpleDateTimeProvider/actions/workflows/build-pipeline.yml)
