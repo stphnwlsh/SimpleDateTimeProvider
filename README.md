@@ -1,7 +1,9 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./.github/images/banner-navy-1280x320.png">
-  <img src="./.github/images/banner-paper-1280x320.png" alt="SimpleDateTimeProvider. Your tests decide what time it is." width="100%">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/images/banner-navy-1280x320.png">
+    <img src="./.github/images/banner-paper-1280x320.png" alt="SimpleDateTimeProvider. Your tests decide what time it is." width="100%">
+  </picture>
+</p>
 
 [![Build Pipeline](https://img.shields.io/github/actions/workflow/status/stphnwlsh/SimpleDateTimeProvider/build-pipeline.yml?branch=main&label=Build%20Pipeline&logo=github&style=for-the-badge)](https://github.com/stphnwlsh/SimpleDateTimeProvider/actions/workflows/build-pipeline.yml)
 [![NuGet](https://img.shields.io/nuget/v/SimpleDateTimeProvider?label=NuGet&logo=nuget&logoColor=white&style=for-the-badge)](https://www.nuget.org/packages/SimpleDateTimeProvider)
