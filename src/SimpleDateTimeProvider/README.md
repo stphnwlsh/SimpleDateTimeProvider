@@ -4,41 +4,47 @@ A tiny abstraction over `DateTime.Now`, `DateTime.Today` and `DateTime.UtcNow`, 
 
 ## Use it
 
-Register the real clock against the interface, then ask for `IDateTimeProvider` wherever you'd have reached for `DateTime`:
+Ask for `IDateTimeProvider` wherever you'd have reached for `DateTime`:
 
 ```csharp
-_ = services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
-```
+using System;
+using SimpleDateTimeProvider;
 
-```csharp
-public class Service
+public class TrialChecker
 {
     private readonly IDateTimeProvider dateTimeProvider;
 
-    public Service(IDateTimeProvider dateTimeProvider)
+    public TrialChecker(IDateTimeProvider dateTimeProvider)
     {
         this.dateTimeProvider = dateTimeProvider;
     }
 
-    public string DateTimeToday()
+    public bool HasEnded(DateTime endsUtc)
     {
-        return $"DateTime.Today is {this.dateTimeProvider.Today}";
+        return this.dateTimeProvider.UtcNow >= endsUtc;
     }
 }
 ```
 
+Register the real clock with `services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>()`, or without a container, `new TrialChecker(new SystemDateTimeProvider())`.
+
 ## Test it
 
-Swap in `MockDateTimeProvider` and set whichever values the test needs:
+Swap in `MockDateTimeProvider`, set the values the test needs, and move the clock on whenever you like:
 
 ```csharp
-var provider = new MockDateTimeProvider { Today = new DateTime(2024, 2, 29) };
-var service = new Service(provider);
+var endsUtc = new DateTime(2024, 2, 29, 0, 0, 0, DateTimeKind.Utc);
+var dateTimeProvider = new MockDateTimeProvider { UtcNow = endsUtc.AddSeconds(-1) };
+var checker = new TrialChecker(dateTimeProvider);
 
-service.DateTimeToday().ShouldBe($"DateTime.Today is {new DateTime(2024, 2, 29)}");
+checker.HasEnded(endsUtc).ShouldBeFalse();
+
+dateTimeProvider.UtcNow = endsUtc;
+
+checker.HasEnded(endsUtc).ShouldBeTrue();
 ```
 
-Forget to set one and you get a `MockDateTimeNotSetException` telling you which, rather than a quiet `01/01/0001`.
+Forget to set a value and you get a `MockDateTimeNotSetException` telling you which one, rather than a quiet `01/01/0001`.
 
 ## More
 
