@@ -1,6 +1,7 @@
-<img src="src/SimpleDateTimeProvider/icon.svg" alt="" width="96" align="right">
-
-# SimpleDateTimeProvider
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/images/banner-navy-1280x320.png">
+  <img src="./.github/images/banner-paper-1280x320.png" alt="SimpleDateTimeProvider. Your tests decide what time it is." width="100%">
+</picture>
 
 [![Build Pipeline](https://github.com/stphnwlsh/SimpleDateTimeProvider/actions/workflows/build-pipeline.yml/badge.svg)](https://github.com/stphnwlsh/SimpleDateTimeProvider/actions/workflows/build-pipeline.yml)
 [![NuGet](https://img.shields.io/nuget/v/SimpleDateTimeProvider.svg)](https://www.nuget.org/packages/SimpleDateTimeProvider)
