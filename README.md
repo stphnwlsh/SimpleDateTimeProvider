@@ -112,7 +112,7 @@ Every change is tested on .NET 10, and on .NET Framework 4.8 on Windows, so the 
 
 ## Releases
 
-It looks after itself. Dependabot opens one pull request on the 15th of each month, and on the 1st anything merged that changes the package goes to NuGet with a [GitHub release](https://github.com/stphnwlsh/SimpleDateTimeProvider/releases) to match. Versions are dates, so `2026.12.1.42` came out on 1 December 2026.
+It looks after itself. Dependabot opens one pull request on the 15th of each month, and on the 1st anything merged that changes the package goes to NuGet with a [GitHub release](https://github.com/stphnwlsh/SimpleDateTimeProvider/releases) to match. Versions are the build date plus a build number, so `2026.12.02.105` was built on 2 December 2026. NuGet drops the leading zero and lists it as `2026.12.2.105`.
 
 ## Contributing
 
