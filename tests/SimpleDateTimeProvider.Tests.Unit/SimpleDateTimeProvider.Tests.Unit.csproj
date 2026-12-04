@@ -4,7 +4,7 @@
     <!-- .NET Framework 4.8 runs the same tests through the .NET Standard 2.0 build, but only on Windows. -->
     <TargetFrameworks>net10.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(OS)' == 'Windows_NT'">net10.0;net48</TargetFrameworks>
-    <LangVersion>latest</LangVersion>
+    <LangVersion>14.0</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
