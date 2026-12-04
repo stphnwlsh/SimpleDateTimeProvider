@@ -24,6 +24,8 @@ The build treats warnings as errors, and CI fails if line coverage drops below 9
 dotnet test -p:CollectCoverage=true -p:Threshold=95 -p:ThresholdType=line -p:Include="[SimpleDateTimeProvider]*"
 ```
 
+A local pack needs a real version, because package validation compares the package against the last release: `dotnet pack -c Release -p:VersionPrefix=2026.12.2.999`.
+
 ### The .NET Framework tests
 
 On Windows the unit tests also target .NET Framework 4.8, which runs the .NET Standard 2.0 build where most of its users are. On Windows:
@@ -36,7 +38,7 @@ Not on Windows? CI runs them on every pull request, so you'll find out there.
 
 ## The rules
 
-- **.NET Standard 2.0 is the floor.** The library compiles as C# 7.3 for it, so no newer syntax in `src/`. The `.editorconfig` already knows this.
+- **.NET Standard 2.0 is the floor.** The package targets .NET Standard 2.0 and .NET 10, and `src/` uses current C#. Nothing in it can lean on an API that .NET Standard 2.0 doesn't have.
 - **No dependencies.** The package has none, and it's going to stay that way.
 - **Some test packages are locked to their current major version.** They're what run the tests on .NET Framework 4.8, and a new major is where support for old frameworks tends to go. Dependabot skips their majors (see `.github/dependabot.yml`). To move one up, check its new version still targets .NET Framework 4.6.2 or later, bump it in a pull request and let CI's .NET Framework job have the final say.
 
