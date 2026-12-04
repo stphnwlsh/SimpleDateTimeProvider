@@ -38,7 +38,7 @@ Not on Windows? CI runs them on every pull request, so you'll find out there.
 
 ## The rules
 
-- **.NET Standard 2.0 is the floor.** The package targets .NET Standard 2.0 and .NET 10, and `src/` uses current C#. Nothing in it can lean on an API that .NET Standard 2.0 doesn't have.
+- **.NET Standard 2.0 is the floor.** The package targets .NET Standard 2.0 and .NET 10, and `src/` compiles as C# 14. Nothing in it can lean on an API that .NET Standard 2.0 doesn't have.
 - **No dependencies.** The package has none, and it's going to stay that way.
 - **Some test packages are locked to their current major version.** They're what run the tests on .NET Framework 4.8, and a new major is where support for old frameworks tends to go. Dependabot skips their majors (see `.github/dependabot.yml`). To move one up, check its new version still targets .NET Framework 4.6.2 or later, bump it in a pull request and let CI's .NET Framework job have the final say.
 

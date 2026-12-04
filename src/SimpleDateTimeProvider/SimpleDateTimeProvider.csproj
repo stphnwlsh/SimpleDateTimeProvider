@@ -27,7 +27,7 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
-    <LangVersion>latest</LangVersion>
+    <LangVersion>14.0</LangVersion>
     <Nullable>enable</Nullable>
     <!-- Checks the .NET Standard 2.0 and .NET 10 builds offer the same API, and that nothing public has gone missing since the baseline release. -->
     <EnablePackageValidation>true</EnablePackageValidation>
