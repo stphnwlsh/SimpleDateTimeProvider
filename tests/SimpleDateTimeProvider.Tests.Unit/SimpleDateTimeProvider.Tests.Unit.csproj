@@ -26,7 +26,7 @@
 
   <!-- .NET Framework has no System.Text.Json in the box, and the serialisation test needs it. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
-    <PackageReference Include="System.Text.Json" Version="10.0.14" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
